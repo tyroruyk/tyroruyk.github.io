@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABC Org</title>
+<style>
+:root{--bg:#070b10;--fg:#d6e4f0;--dim:#6b8299;--acc:#00ffa3;--acc2:#00b8ff;--card:#0d141c;--bd:#1c2a38;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f1f6fa;--fg:#0c1822;--dim:#506577;--acc:#00905a;--acc2:#0070b0;--card:#fff;--bd:#cfdbe5}}
+:root[data-theme="dark"]{--bg:#070b10;--fg:#d6e4f0;--dim:#6b8299;--acc:#00ffa3;--acc2:#00b8ff;--card:#0d141c;--bd:#1c2a38}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;line-height:1.6;
+background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(transparent 50%,rgba(0,0,0,.08) 50%);background-size:100% 4px}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 60px;position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0 40px;font-size:14px}
+.logo{font-weight:700;color:var(--acc);letter-spacing:.08em}
+.logo span{color:var(--fg)}
+nav .st{color:var(--dim)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:6px;box-shadow:0 0 8px var(--acc);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{font-size:clamp(34px,8vw,64px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.term{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:28px 0;overflow:hidden}
+.term .bar{padding:8px 14px;border-bottom:1px solid var(--bd);color:var(--dim);font-size:12px}
+.term pre{margin:0;padding:16px;font-size:14px;overflow-x:auto;min-height:130px;color:var(--acc);white-space:pre-wrap}
+.cur{display:inline-block;width:9px;height:1em;background:var(--acc);vertical-align:-2px;animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px;transition:.2s}
+.card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.card b{color:var(--acc2);display:block;margin-bottom:6px}
+.card p{margin:0;color:var(--dim);font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:30px;margin:36px 0}
+.stats div{font-size:12px;color:var(--dim)}
+.stats strong{display:block;font-size:30px;color:var(--fg)}
+footer{margin-top:50px;color:var(--dim);font-size:12px;border-top:1px solid var(--bd);padding-top:16px}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px}
+#ov.on{display:flex}
+.box{max-width:480px;width:100%;background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:26px;text-align:center;box-shadow:0 0 40px rgba(0,255,163,.2)}
+.box h2{margin:0 0 8px;color:var(--acc)}
+.box a{display:inline-block;margin-top:14px;padding:10px 18px;background:var(--acc);color:#04120c;text-decoration:none;font-weight:700;border-radius:6px}
+.box.wide{max-width:760px}.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;margin-top:14px}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.box button{margin-top:14px;padding:11px 22px;background:var(--acc);color:#04120c;font:700 14px ui-monospace,Menlo,Consolas,monospace;border:0;border-radius:6px;cursor:pointer}.bar2{height:6px;background:var(--bd);border-radius:3px;margin-top:16px;overflow:hidden}
+.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 1s linear}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><div class="logo">ABC<span>://ORG</span></div><div class="st"><span class="dot"></span>all systems operational</div></nav>
+
+  <h1>Welcome to <em>ABC Org</em></h1>
+  <p style="color:var(--dim);max-width:560px">Building resilient, open and intelligent infrastructure for the next generation of engineers.</p>
+
+  <div class="term">
+    <div class="bar">● ● ● &nbsp; abc-org — bash</div>
+    <pre id="t"></pre>
+  </div>
+
+  <div class="stats">
+    <div><strong>99.99%</strong>uptime</div>
+    <div><strong>1.2M</strong>deployments</div>
+    <div><strong>340+</strong>contributors</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><b>&gt; Cloud</b><p>Scalable, secure infrastructure deployed in seconds.</p></div>
+    <div class="card"><b>&gt; AI Labs</b><p>Research and tooling for applied machine intelligence.</p></div>
+    <div class="card"><b>&gt; Security</b><p>Zero-trust architecture and continuous auditing.</p></div>
+    <div class="card"><b>&gt; Open Source</b><p>Community-driven projects, built in public.</p></div>
+  </div>
+
+  <footer>© 2026 ABC Org · built with caffeine and curiosity</footer>
+</div>
+
+<div id="ov">
+  <div class="box" id="bx">
+    <h2>⚠ Security verification</h2>
+    <p>Unusual activity detected. Please verify you are human to continue.<br>Auto-verifying in <b id="n">6</b>s</p>
+    <div class="bar2"><i id="pb"></i></div>
+    <button id="vb">Verify</button>
+  </div>
+</div>
+
+<script>
+var lines=["$ whoami","abc-org / engineering","$ ./boot --secure --fast","[ok] kernel loaded","[ok] network mesh online","[ok] 340 nodes healthy","$ echo \"ready.\"","ready."];
+var el=document.getElementById("t"),li=0,ci=0,out="";
+function type(){
+  if(li>=lines.length){el.innerHTML=out+'<span class="cur"></span>';return}
+  var l=lines[li];
+  if(ci<l.length){ci++;el.innerHTML=out+l.slice(0,ci)+'<span class="cur"></span>';setTimeout(type,28)}
+  else{out+=l+"\n";li++;ci=0;setTimeout(type,200)}
+}
+type();
+
+// Rick roll, later (plays right here)
+var started=false;
+function play(){
+  if(started)return;started=true;
+  var bx=document.getElementById("bx");
+  bx.classList.add("wide");
+  bx.innerHTML='<h2>✔ Verified</h2><p>Access granted. Enjoy.</p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+}
+setTimeout(function(){
+  document.getElementById("ov").classList.add("on");
+  document.getElementById("vb").onclick=play;
+  var s=6,n=document.getElementById("n"),pb=document.getElementById("pb");
+  setTimeout(function(){pb.style.width="100%"},50);
+  var iv=setInterval(function(){
+    s--;n.textContent=s;
+    if(s<=0){clearInterval(iv);play()}
+  },1000);
+},4000);
+</script>
+</body>
+</html>
