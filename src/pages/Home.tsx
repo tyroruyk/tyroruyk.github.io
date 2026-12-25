@@ -30,6 +30,7 @@ import type { IconType } from 'react-icons';
 import ProjectCard from '../components/ProjectCard';
 import TimelineItem from '../components/TimelineItem';
 import Reveal from '../components/Reveal';
+import { useBooted } from '../lib/boot';
 import { profile } from '../data/profile';
 import { socialLinks } from '../data/social';
 import { projects } from '../data/projects';
@@ -499,92 +500,97 @@ const ContactBlock = () => (
   </div>
 );
 
-const HeroBlock = () => (
-  <MotionConfig reducedMotion="user">
-    <section className="relative -mt-23 flex min-h-dvh pt-23 text-text-primary overflow-hidden">
-      {/* In dark mode the suit would sink into the page, so lift the portrait off it. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 mx-auto hidden h-[70%] w-full max-w-3xl bg-[radial-gradient(ellipse_at_bottom,var(--color-accent-muted),transparent_65%)] dark:block"
-      />
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 sm:px-6 text-center">
-        <div className="relative mt-auto flex flex-col">
-          <motion.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: easeOutEditorial }}
-            className="pointer-events-none select-none absolute inset-x-0 top-4 sm:top-6 z-0 text-[clamp(3.75rem,19vw,17rem)] font-extrabold leading-[0.85] tracking-[-0.06em]"
-          >
-            <span className="block">Avishek</span>{' '}
-            <span className="block text-accent">Dutta</span>
-          </motion.h1>
+const HeroBlock = () => {
+  // Hold the entrance until the boot splash lifts, so the hero animates into view.
+  const booted = useBooted();
 
-          <motion.img
-            src="/avishek-hero.png"
-            alt="Avishek Dutta"
-            draggable={false}
-            initial={{ opacity: 0, y: 36, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.12, ease: easeOutEditorial }}
-            className="pointer-events-none relative z-10 mx-auto h-[clamp(20rem,56dvh,36rem)] sm:h-[clamp(22rem,62dvh,40rem)] lg:h-[calc(100dvh-7rem)] w-full select-none object-contain object-bottom [mask-image:linear-gradient(to_top,transparent_0%,rgb(0_0_0/0.08)_5%,rgb(0_0_0/0.3)_10%,rgb(0_0_0/0.65)_15%,rgb(0_0_0/0.9)_20%,black_25%)]"
-          />
+  return (
+    <MotionConfig reducedMotion="user">
+      <section className="relative -mt-23 flex min-h-dvh pt-23 text-text-primary overflow-hidden">
+        {/* In dark mode the suit would sink into the page, so lift the portrait off it. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 mx-auto hidden h-[70%] w-full max-w-3xl bg-[radial-gradient(ellipse_at_bottom,var(--color-accent-muted),transparent_65%)] dark:block"
+        />
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 sm:px-6 text-center">
+          <div className="relative mt-auto flex flex-col">
+            <motion.h1
+              initial={{ opacity: 0, y: 28 }}
+              animate={booted ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+              transition={{ duration: 0.7, ease: easeOutEditorial }}
+              className="pointer-events-none select-none absolute inset-x-0 top-4 sm:top-6 z-0 text-[clamp(3.75rem,19vw,17rem)] font-extrabold leading-[0.85] tracking-[-0.06em]"
+            >
+              <span className="block">Avishek</span>{' '}
+              <span className="block text-accent">Dutta</span>
+            </motion.h1>
+
+            <motion.img
+              src="/avishek-hero.png"
+              alt="Avishek Dutta"
+              draggable={false}
+              initial={{ opacity: 0, y: 36, scale: 0.985 }}
+              animate={booted ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 36, scale: 0.985 }}
+              transition={{ duration: 0.85, delay: 0.12, ease: easeOutEditorial }}
+              className="pointer-events-none relative z-10 mx-auto h-[clamp(20rem,56dvh,36rem)] sm:h-[clamp(22rem,62dvh,40rem)] lg:h-[calc(100dvh-7rem)] w-full select-none object-contain object-bottom [mask-image:linear-gradient(to_top,transparent_0%,rgb(0_0_0/0.08)_5%,rgb(0_0_0/0.3)_10%,rgb(0_0_0/0.65)_15%,rgb(0_0_0/0.9)_20%,black_25%)]"
+            />
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={booted ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.6, delay: 0.28, ease: easeOutEditorial }}
+              className="relative z-20 mx-auto mt-3 max-w-xs sm:max-w-md lg:absolute lg:inset-x-auto lg:bottom-10 lg:left-0 lg:mt-0 lg:max-w-60 lg:text-left"
+            >
+              <p className="text-base font-bold leading-snug sm:text-lg lg:text-[1.35rem] lg:leading-snug">
+                <span className="block">I love to build.</span>
+                <span className="block">Products that feel alive.</span>
+              </p>
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.28, ease: easeOutEditorial }}
-            className="relative z-20 mx-auto mt-3 max-w-xs sm:max-w-md lg:absolute lg:inset-x-auto lg:bottom-10 lg:left-0 lg:mt-0 lg:max-w-60 lg:text-left"
+            animate={booted ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.6, delay: 0.36, ease: easeOutEditorial }}
+            className="z-30 mx-auto mb-auto flex w-full flex-row flex-wrap items-center justify-center gap-x-5 gap-y-3 pt-4 pb-8 lg:absolute lg:bottom-10 lg:right-6 lg:left-auto lg:mb-0 lg:w-auto lg:max-w-60 lg:flex-col lg:items-end lg:gap-3.5 lg:py-0"
           >
-            <p className="text-base font-bold leading-snug sm:text-lg lg:text-[1.35rem] lg:leading-snug">
-              <span className="block">I love to build.</span>
-              <span className="block">Products that feel alive.</span>
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 lg:justify-end">
+              <a
+                href={`mailto:${profile.email}`}
+                aria-label="Email"
+                className="text-ink-muted transition-transform duration-200 hover:-translate-y-0.5 hover:text-accent"
+              >
+                <Mail size={20} />
+              </a>
+              {majorSocials.map(({ href, label, key }) => {
+                const Icon = socialIcons[key as SocialIconKey];
+                if (!Icon) return null;
+                return (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="text-ink-muted transition-transform duration-200 hover:-translate-y-0.5 hover:text-accent"
+                  >
+                    <Icon size={20} />
+                  </a>
+                );
+              })}
+            </div>
+            <Link to="/projects" className={`${primaryBtn} px-6`}>
+              <span className="inline-flex items-center gap-1.5 lg:hidden">
+                Works
+                <ArrowRight size={16} aria-hidden="true" />
+              </span>
+              <span className="hidden lg:inline">View my work</span>
+            </Link>
           </motion.div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.36, ease: easeOutEditorial }}
-          className="z-30 mx-auto mb-auto flex w-full flex-row flex-wrap items-center justify-center gap-x-5 gap-y-3 pt-4 pb-8 lg:absolute lg:bottom-10 lg:right-6 lg:left-auto lg:mb-0 lg:w-auto lg:max-w-60 lg:flex-col lg:items-end lg:gap-3.5 lg:py-0"
-        >
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 lg:justify-end">
-            <a
-              href={`mailto:${profile.email}`}
-              aria-label="Email"
-              className="text-ink-muted transition-transform duration-200 hover:-translate-y-0.5 hover:text-accent"
-            >
-              <Mail size={20} />
-            </a>
-            {majorSocials.map(({ href, label, key }) => {
-              const Icon = socialIcons[key as SocialIconKey];
-              if (!Icon) return null;
-              return (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="text-ink-muted transition-transform duration-200 hover:-translate-y-0.5 hover:text-accent"
-                >
-                  <Icon size={20} />
-                </a>
-              );
-            })}
-          </div>
-          <Link to="/projects" className={`${primaryBtn} px-6`}>
-            <span className="inline-flex items-center gap-1.5 lg:hidden">
-              Works
-              <ArrowRight size={16} aria-hidden="true" />
-            </span>
-            <span className="hidden lg:inline">View my work</span>
-          </Link>
-        </motion.div>
-      </div>
-    </section>
-  </MotionConfig>
-);
+      </section>
+    </MotionConfig>
+  );
+};
 
 const Home = () => (
   <>

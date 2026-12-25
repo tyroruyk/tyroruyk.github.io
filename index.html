@@ -12,6 +12,96 @@
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
+  <!-- Boot splash: inline so it paints on the very first frame, before the CSS/JS bundles land. -->
+  <style>
+    #boot {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      background: #F5F5F3;
+      color: #0A0A0A;
+      font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    [data-theme="dark"] #boot { background: #0F0F11; color: #F5F5F3; }
+
+    #boot img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: block;
+      box-shadow: 0 0 0 1px rgba(10, 10, 10, 0.08), 0 18px 40px -18px rgba(10, 10, 10, 0.45);
+      animation: boot-pop 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+    }
+    [data-theme="dark"] #boot img {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+    }
+    #boot .boot-label {
+      margin: 0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.55;
+    }
+    #boot .boot-bar {
+      width: 120px;
+      height: 2px;
+      overflow: hidden;
+      background: rgba(10, 10, 10, 0.12);
+    }
+    [data-theme="dark"] #boot .boot-bar { background: rgba(255, 255, 255, 0.14); }
+    #boot .boot-bar::after {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 100%;
+      background: #C8210F;
+      animation: boot-slide 1.1s ease-in-out infinite;
+    }
+    [data-theme="dark"] #boot .boot-bar::after { background: #FF5A45; }
+
+    @keyframes boot-pop {
+      from { transform: scale(0.94); }
+      to { transform: scale(1.04); }
+    }
+    @keyframes boot-slide {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(350%); }
+    }
+
+    #boot.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #boot img,
+      #boot .boot-bar::after { animation: none; }
+      #boot { transition: none; }
+    }
+  </style>
+
+  <!-- Start the heavy home-route portrait download before the bundle parses. -->
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      if (path !== '/' && path !== '/index.html') return;
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = '/avishek-hero.png';
+      link.setAttribute('fetchpriority', 'high');
+      document.head.appendChild(link);
+    })();
+  </script>
+
   <!-- Resolve the theme before first paint so there is no flash of the wrong palette. -->
   <script>
     (function () {
@@ -56,6 +146,28 @@
 </head>
 
 <body>
+  <div id="boot" role="status" aria-live="polite" aria-label="Loading Avishek Dutta's site">
+    <img src="/favicon.png" alt="" width="64" height="64" decoding="sync" fetchpriority="high" />
+    <div class="boot-bar" aria-hidden="true"></div>
+    <p class="boot-label">Loading</p>
+  </div>
+
+  <noscript>
+    <style>
+      /* React cannot render without JS, so just get out of the way. */
+      #boot { display: none; }
+    </style>
+  </noscript>
+
+  <!-- Safety net: if the bundle never boots (blocked/failed script), don't trap the visitor on the splash. -->
+  <script>
+    setTimeout(function () {
+      var boot = document.getElementById('boot');
+      var loading = !document.documentElement.classList.contains('booted');
+      if (boot && loading) boot.classList.add('is-hidden');
+    }, 9000);
+  </script>
+
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
