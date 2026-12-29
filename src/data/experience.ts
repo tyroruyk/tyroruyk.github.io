@@ -59,7 +59,7 @@ export const experience: ExperienceEntry[] = [
   {
     institution: 'Neune Labs',
     link: 'https://neunelabs.com/',
-    title: 'Founder & Managing Director',
+    title: 'Director',
     start: 'Dec 2023',
     end: 'Present',
     description: 'Lead the transformation of bold ideas into real-world impact by overseeing strategy, execution, and growth across teams developing cutting-edge AI and robotics solutions.',

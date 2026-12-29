@@ -7,6 +7,7 @@ import { useTheme } from '../lib/theme';
 
 const links = [
   { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
   { to: '/experience', label: 'Experience' },
   { to: '/certifications', label: 'Credentials' },
@@ -61,7 +62,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop links: hairline-divided cells with top accent bar */}
-        <div className="hidden flex-1 items-stretch md:flex">
+        <div className="hidden flex-1 items-stretch lg:flex">
           {links.map(({ to, label }) => {
             const active = isActive(to);
             return (
@@ -106,7 +107,7 @@ const Navbar = () => {
 
           <Link
             to="/curriculum-vitae"
-            className="hidden items-center gap-1.5 bg-text-primary px-4 text-xs font-bold uppercase tracking-[0.14em] text-deep-bg transition-colors hover:bg-accent hover:text-on-accent sm:inline-flex md:border-l md:border-border-subtle"
+            className="hidden items-center gap-1.5 bg-text-primary px-4 text-xs font-bold uppercase tracking-[0.14em] text-deep-bg transition-colors hover:bg-accent hover:text-on-accent sm:inline-flex lg:border-l lg:border-border-subtle"
           >
             CV
             <ArrowUpRight size={14} aria-hidden />
@@ -115,7 +116,7 @@ const Navbar = () => {
           <button
             type="button"
             onClick={toggle}
-            className="inline-flex w-12 cursor-pointer items-center justify-center border-l border-border-subtle text-text-primary transition-colors hover:bg-text-primary hover:text-deep-bg md:hidden"
+            className="inline-flex w-12 cursor-pointer items-center justify-center border-l border-border-subtle text-text-primary transition-colors hover:bg-text-primary hover:text-deep-bg lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-nav-sheet"
@@ -136,7 +137,7 @@ const Navbar = () => {
               transition={{ duration: reduceMotion ? 0 : 0.16 }}
               onClick={close}
               aria-label="Close menu"
-              className="pointer-events-auto fixed inset-0 cursor-default bg-text-primary/25 backdrop-blur-[2px] md:hidden"
+              className="pointer-events-auto fixed inset-0 cursor-default bg-text-primary/25 backdrop-blur-[2px] lg:hidden"
             />
             <motion.div
               key="sheet"
@@ -147,7 +148,7 @@ const Navbar = () => {
               transition={
                 reduceMotion ? { duration: 0 } : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }
               }
-              className="pointer-events-auto relative z-10 mx-auto mt-2 max-w-6xl border border-border-subtle bg-deep-bg md:hidden"
+              className="pointer-events-auto relative z-10 mx-auto mt-2 max-w-6xl border border-border-subtle bg-deep-bg lg:hidden"
             >
               <div className="divide-y divide-border-subtle">
                 {links.map(({ to, label }) => {

@@ -12,6 +12,27 @@ export const isLive = (project: Project) => Boolean(project.url) && project.url 
 
 export const projects: Project[] = [
   {
+    name: 'NSU Stall Management System',
+    desc: 'Developed a full-stack stall management system for North South University\'s annual cultural festival, "NSU Fest". Features include stall registration, payment processing, and real-time stall availability tracking.',
+    url: 'https://stall.nsu.ashenarc.com/',
+    tags: ['Full-Stack'],
+    featured: true,
+  },
+  {
+    name: 'NSU CEC NeuraHack 2026',
+    desc: 'Developed a full-stack platform for NSU CEC\'s national-level AI/ML hackathon, NeuraHack 2026. Features include problem statement management, participant registration, team formation, and real-time leaderboard updates. Integrated with AWS for scalable backend services and DevOps pipelines for continuous deployment.',
+    url: 'https://neurahack.nsucec.com/',
+    tags: ['Full-Stack', 'Events'],
+    featured: true,
+  },
+  {
+    name: 'NSU Sports Facilities Booking & Management System',
+    desc: 'Developed a full-stack booking and management system for North South University\'s sports facilities. Features include real-time availability, automated booking confirmation, and admin management tools.',
+    url: 'https://sports.nsu.ashenarc.com/',
+    tags: ['Full-Stack', 'Automation'],
+    featured: true,
+  },
+  {
     name: 'NSU CEC Cybernauts 2026',
     desc: 'Built a high-performance frontend handling registration and coordination for a national-level event with asynchronous processing, zero downtime, and near-zero infrastructure investment. Multi-role admin panel, Google OAuth secure authentication, dynamic registration forms, and layered security.',
     url: 'https://cybernauts.nsucec.com/',

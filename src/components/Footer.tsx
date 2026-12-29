@@ -19,10 +19,10 @@ type SocialIconKey = keyof typeof socialIcons;
 
 const navLinks = [
   { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
   { to: '/experience', label: 'Experience' },
   { to: '/certifications', label: 'Credentials' },
-  { to: '/contact', label: 'Contact' },
 ];
 
 const Footer = () => {
