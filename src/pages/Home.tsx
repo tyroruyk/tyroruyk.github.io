@@ -349,40 +349,34 @@ const IntroBlock = () => (
 
 const ProjectsTeaser = () => (
   <div className="border-t border-border-subtle py-10 sm:py-14">
-    <Reveal>
-      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    {/* Header row on desktop, stacked (heading, cards, button) on mobile. */}
+    <div className="grid grid-cols-1 gap-y-8 sm:grid-cols-[1fr_auto] sm:gap-x-4 sm:gap-y-10">
+      <Reveal className="sm:col-start-1 sm:row-start-1">
         <h2 className="text-2xl font-extrabold tracking-[-0.03em] sm:text-4xl">
           Selected <span className="text-accent">Projects</span>
         </h2>
+      </Reveal>
 
-        <Link to="/projects" className={`${primaryBtn} hidden px-5 py-2.5 sm:inline-flex`}>
-          View All
-          <ArrowRight size={16} aria-hidden />
-        </Link>
+      <div className="grid min-w-0 gap-5 sm:col-span-2 sm:row-start-2 md:grid-cols-2 lg:grid-cols-3">
+        {featuredProjects.map((project, idx) => (
+          <ProjectCard key={project.name} project={project} index={idx} />
+        ))}
       </div>
-    </Reveal>
 
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {featuredProjects.map((project, idx) => (
-        <ProjectCard key={project.name} project={project} index={idx} />
-      ))}
-    </div>
-
-    <Reveal delay={0.2}>
-      <div className="mt-8 sm:hidden">
-        <Link to="/projects" className={`${primaryBtn} w-full`}>
+      <Reveal className="sm:col-start-2 sm:row-start-1 sm:self-end">
+        <Link to="/projects" className={`${primaryBtn} w-full sm:w-auto`}>
           View All Projects
           <ArrowRight size={16} aria-hidden />
         </Link>
-      </div>
-    </Reveal>
+      </Reveal>
+    </div>
   </div>
 );
 
 const ExperienceTeaser = () => (
   <div className="border-t border-border-subtle py-10 sm:py-14">
-    <Reveal>
-      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="grid grid-cols-1 gap-y-8 sm:grid-cols-[1fr_auto] sm:gap-x-4 sm:gap-y-10">
+      <Reveal className="sm:col-start-1 sm:row-start-1">
         <div>
           <h2 className="text-2xl font-extrabold tracking-[-0.03em] sm:text-4xl">
             Where I&apos;ve <span className="text-accent">Worked</span>
@@ -391,28 +385,21 @@ const ExperienceTeaser = () => (
             A few of the roles behind the work. The rest of the timeline lives on its own page.
           </p>
         </div>
+      </Reveal>
 
-        <Link to="/experience" className={`${secondaryBtn} hidden shrink-0 px-5 py-2.5 sm:inline-flex`}>
+      <div className="grid min-w-0 gap-5 sm:col-span-2 sm:row-start-2 md:grid-cols-2 lg:grid-cols-3">
+        {featuredRoles.map((entry, idx) => (
+          <ExperienceCard key={`${entry.institution}-${entry.title}`} entry={entry} index={idx} />
+        ))}
+      </div>
+
+      <Reveal className="sm:col-start-2 sm:row-start-1 sm:self-end">
+        <Link to="/experience" className={`${secondaryBtn} w-full shrink-0 sm:w-auto`}>
           Full timeline
           <ArrowRight size={16} aria-hidden />
         </Link>
-      </div>
-    </Reveal>
-
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {featuredRoles.map((entry, idx) => (
-        <ExperienceCard key={`${entry.institution}-${entry.title}`} entry={entry} index={idx} />
-      ))}
+      </Reveal>
     </div>
-
-    <Reveal delay={0.2}>
-      <div className="mt-8 sm:hidden">
-        <Link to="/experience" className={`${secondaryBtn} w-full`}>
-          Full timeline
-          <ArrowRight size={16} aria-hidden />
-        </Link>
-      </div>
-    </Reveal>
   </div>
 );
 
